@@ -1,5 +1,7 @@
+import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
+import java.time.LocalTime;
+// import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -10,7 +12,7 @@ public class Assignment {
     private Priority priority;
     private Status status;
 
-    private static final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+    // private static final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
     public Assignment(String title, String description, LocalDateTime dueDate, Priority priority) {
         this.title = title;
@@ -99,8 +101,15 @@ public class Assignment {
                     a.description = scanner.nextLine();
                 }
                 case 3 -> {
-                    System.out.print("New due date (yyyy-MM-dd HH:mm): ");
-                    a.dueDate = LocalDateTime.parse(scanner.nextLine(), formatter);
+                    // System.out.print("New date (yyyy-MM-dd): ");
+                    // a.dueDate = LocalDateTime.parse(scanner.nextLine());
+                    System.out.print("New date (yyyy-MM-dd): ");
+                    LocalDate date = LocalDate.parse(scanner.nextLine());
+
+                    System.out.print("New time (HH:mm): ");
+                    LocalTime time = LocalTime.parse(scanner.nextLine());
+
+                    a.dueDate = LocalDateTime.of(date, time);
                 }
                 case 4 -> {
                     int p;
@@ -154,8 +163,16 @@ public class Assignment {
         System.out.print("Description : ");
         String description = scanner.nextLine();
 
-        System.out.print("Due Date (yyyy-MM-dd HH:mm): ");
-        LocalDateTime dueDate = LocalDateTime.parse(scanner.nextLine(), formatter);
+        // System.out.print("Due Date (yyyy-MM-dd HH:mm): ");
+        // LocalDateTime dueDate = LocalDateTime.parse(scanner.nextLine(), formatter);
+
+        System.out.print("Due Date (yyyy-MM-dd): ");
+        LocalDate date = LocalDate.parse(scanner.nextLine());
+
+        System.out.print("Time (HH:MM): ");
+        LocalTime time = LocalTime.parse(scanner.nextLine());
+
+        LocalDateTime dueDate = LocalDateTime.of(date, time);
 
         Priority priority = null;
         int p;
@@ -184,7 +201,7 @@ public class Assignment {
 
     // DISPLAY
     public void simpleDisplay() {
-        System.out.println(title + " | " + priority + " | " + dueDate.format(formatter) + " | " + status );
+        System.out.println(title + " | " + priority + " | " + dueDate.toLocalDate() + " " + dueDate.toLocalTime() + " | " + status );
     }
 
     public void fullDisplay() {
@@ -192,7 +209,7 @@ public class Assignment {
         System.out.println("Description : " + description);
         System.out.println("Priority    : " + priority);
         System.out.println("Status      : " + status);
-        System.out.println("Due Date    : " + dueDate.format(formatter));
+        System.out.println("Due Date    : " + dueDate);
         System.out.println("----------------------");
     }
 
